@@ -364,6 +364,8 @@
     .kit-tl .st .nt { grid-column: 2 / -1; font-size: 12px; color: var(--text-3); }
     .kit-tl .st .nt a { color: var(--accent); }
     .kit-chips.sub { margin-bottom: 12px; }
+    .main-head p.compiled { font-size: 12.5px; color: var(--text-3); margin-top: 6px; }
+    .main-head p.compiled.old { color: var(--urgent, #f59e0b); }
   </style>
 <script defer src="https://climb0516.github.io/site-analytics/track.js" data-site="exam-calendar"></script>
 </head>
@@ -625,18 +627,20 @@ const cstToday = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 
 const diffDays = (a, b) => Math.round((new Date(a + 'T00:00:00Z') - new Date(b + 'T00:00:00Z')) / 86400e3);
 const wd = iso => WEEK[new Date(iso + 'T00:00:00Z').getUTCDay()];
 const md = iso => `${+iso.slice(5, 7)}/${+iso.slice(8, 10)}`;
-const span = e => e.end && e.end !== e.start ? `${md(e.start)}–${md(e.end)}` : md(e.start);
+const span = e => e.when ? e.when : e.end && e.end !== e.start ? `${md(e.start)}–${md(e.end)}` : md(e.start);
 function phase(e, today = cstToday()) {
   const end = e.end || e.start;
+  if (e.published) return 'past';
   if (diffDays(today, e.start) < 0) return 'future';
   if (diffDays(end, today) >= 0) return 'now';
   return 'past';
 }
 function relText(e) {
   const t = cstToday(), p = phase(e, t), end = e.end || e.start;
+  if (p === 'past') return ({ 考试: '已结束', 成绩: e.status === 'official' && !e.when ? '已公布' : '应已公布', 准考证: '已结束' })[e.type] || '已截止';
+  if (e.when) return e.type === '成绩' ? (p === 'now' ? '近期公布' : '具体日期待公布') : '具体日期待公告';   // 官方只说了「1 月底前」「5 月」
   if (p === 'future') { const n = diffDays(e.start, t); return n === 1 ? '明天开始' : `${n} 天后`; }
-  if (p === 'now') { const n = diffDays(end, t); return e.end && e.end !== e.start ? (n === 0 ? '今天截止' : `还剩 ${n} 天`) : '就是今天'; }
-  const n = diffDays(t, end); return n === 1 ? '昨天' : `${n} 天前`;
+  const n = diffDays(end, t); return e.end && e.end !== e.start ? (n === 0 ? '今天截止' : `还剩 ${n} 天`) : '就是今天';
 }
 function ago(t) {
   const s = (Date.now() - new Date(t)) / 1000;
@@ -653,7 +657,6 @@ function prep() {
     x.kw = new RegExp(x.keywords || KW[x.short] || x.short.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
     x.events = x.sessions.flatMap(s => s.events.map(e => ({ ...e, exam: x, session: s.label })));
   });
-  E.events = E.exams.flatMap(x => x.events).sort((a, b) => a.start.localeCompare(b.start));
   const t = cstToday();
   D.notices.forEach(n => {
     n.id = nid(n.url);
@@ -661,6 +664,23 @@ function prep() {
     n.isNew = !!n.first_seen && diffDays(t, n.first_seen) < 7 || (n.date && diffDays(t, n.date) < 3);
     n.exams = E.exams.filter(x => x.kw.test(n.title));
   });
+  markPublished(t);
+  E.events = E.exams.flatMap(x => x.events).sort((a, b) => a.start.localeCompare(b.start));
+}
+// 日程是人工整理的，成绩可能比预计早公布：抓到「…成绩已公布」的公告 / 新闻时，把还没过去的成绩节点改成「已公布」
+const SCORE_OUT = /成绩.{0,6}(?:公布|发布|开通)|成绩查询通知/, SCORE_NOT = /时间|预计|预测|何时|什么时候|几点|将于|即将|多久|合格标准|单独划线|？$/;
+function markPublished(t) {
+  E.exams.forEach(x => x.sessions.forEach(s => {
+    const evs = x.events.filter(e => e.session === s.label);
+    evs.forEach((e, i) => {
+      if (e.type !== '成绩' || phase(e, t) === 'past' || diffDays(e.start, t) > 45) return;
+      const exam = evs.slice(0, i).filter(o => o.type === '考试').pop(); if (!exam) return;      // 公告要在这场考试之后发的才算
+      const after = exam.end || exam.start, y = after.slice(0, 4), label = (s.label.match(/20\d\d/) || [])[0];
+      const n = D.notices.filter(n => n.exams.length === 1 && n.exams[0] === x && n.date > after && n.date <= t && SCORE_OUT.test(n.title) && !SCORE_NOT.test(n.title)
+        && (n.title.match(/20\d\d/g) || []).every(v => v === y || v === label)).sort((a, b) => a.date.localeCompare(b.date))[0];
+      if (n) Object.assign(e, { start: n.date, end: '', when: '', status: 'official', published: true, source: n.url, note: `成绩已公布（自动识别自${n.source}：${n.title}）` });
+    });
+  }));
 }
 const followed = x => !state.onlyFollow || !follow.size || follow.has(x.id);
 const qOk = x => !state.q || [x.name, x.short, x.category].join(' ').toLowerCase().includes(state.q);
@@ -670,7 +690,7 @@ const examOk = x => followed(x) && qOk(x);
 function eventRow(e) {
   const c = TYPE_COLOR[e.type] || 'var(--accent)', p = phase(e);
   return `<div class="ev ${p === 'past' ? 'past' : ''}" data-kit-item="exam/${esc(e.exam.id)}">
-    <div class="d">${span(e)}<span>${e.end && e.end !== e.start ? `周${wd(e.start)} 起` : '周' + wd(e.start)}</span></div>
+    <div class="d">${span(e)}<span>${e.when ? e.start.slice(0, 4) + ' 年' : e.end && e.end !== e.start ? `周${wd(e.start)} 起` : '周' + wd(e.start)}</span></div>
     <div><div class="t"><span class="type" style="--c:${c}">${esc(e.type)}</span><b>${esc(e.exam.short)}</b> <span class="muted">${esc(e.session)}</span>${e.status === 'estimate' ? '<span class="est">预估</span>' : ''}</div>
       ${e.note ? `<div class="m">${esc(e.note)}</div>` : ''}</div>
     <div class="r" style="--c:${c}">${p === 'now' ? `<b>${relText(e)}</b>` : relText(e)}</div></div>`;
@@ -680,6 +700,13 @@ function followBar() {
       <label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="onlyFollow" ${state.onlyFollow ? 'checked' : ''} ${follow.size ? '' : 'disabled'}> 只看关注的</label>
       <button class="btn" id="ics" title="下载 .ics 文件，导入手机日历">📅 加到手机日历</button></div>
     <div class="fchips">${E.exams.map(x => `<button class="fchip ${follow.has(x.id) ? 'on' : ''}" data-follow="${esc(x.id)}">${esc(x.short)}</button>`).join('')}</div></div>`;
+}
+
+// 日程不是自动更新的，写清楚整理日期；超过 60 天没核对就提醒
+function compiledTip() {
+  const c = E.compiled; if (!c) return '';
+  const n = diffDays(cstToday(), c), old = n > 60;
+  return `<p class="compiled ${old ? 'old' : ''}">📌 日程人工整理于 ${c}${old ? `，已 ${n} 天没核对，可能有新安排` : ''}；标「预估」的官方还没公布。只有公告每天自动更新。</p>`;
 }
 
 // ── 视图：概览 ──
@@ -693,12 +720,12 @@ function viewHome() {
   const soon = evs.filter(e => phase(e, t) !== 'past' && diffDays(e.start, t) <= 45 && !open.includes(e));
   const fresh = D.notices.filter(n => n.isNew && (!n.exams.length || n.exams.some(examOk)));
   const kpi = (c, k, v, s, e) => `<div class="card kpi" style="--c:${c}" ${e ? `data-kit-item="exam/${esc(e.exam.id)}"` : ''}><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
-  return `<div class="main-head"><div><h1>别错过<span>报名截止</span></h1><p>考研、国考、四六级、教资、会计、建造师……报名、考试、成绩时间一页看全</p></div></div>
+  return `<div class="main-head"><div><h1>别错过<span>报名截止</span></h1><p>考研、国考、四六级、教资、会计、建造师……报名、考试、成绩时间一页看全</p>${compiledTip()}</div></div>
     ${followBar()}
     <div class="kpis">
       ${kpi('var(--reg)', '正在报名', `${open.length} 项`, open[0] ? `最近截止：${esc(open[0].exam.short)} ${md(open[0].end || open[0].start)}` : '目前没有在报名的', open[0])}
-      ${kpi('var(--exam)', '下一场考试', nextExam ? relText(nextExam) : '—', nextExam ? `${esc(nextExam.exam.short)} · ${span(nextExam)}` : '', nextExam)}
-      ${kpi('var(--score)', '下一次出成绩', nextScore ? relText(nextScore) : '—', nextScore ? `${esc(nextScore.exam.short)} · ${md(nextScore.start)}${nextScore.status === 'estimate' ? '（预估）' : ''}` : '', nextScore)}
+      ${kpi('var(--exam)', '下一场考试', nextExam ? nextExam.when || relText(nextExam) : '—', nextExam ? `${esc(nextExam.exam.short)} · ${span(nextExam)}` : '', nextExam)}
+      ${kpi('var(--score)', '下一次出成绩', nextScore ? nextScore.when || relText(nextScore) : '—', nextScore ? `${esc(nextScore.exam.short)} · ${nextScore.when ? relText(nextScore) : md(nextScore.start)}${nextScore.status === 'estimate' ? '（预估）' : ''}` : '', nextScore)}
       ${kpi('var(--pre)', '下一个开始报名', nextReg ? relText(nextReg) : '—', nextReg ? `${esc(nextReg.exam.short)} · ${md(nextReg.start)}` : '', nextReg)}
     </div>
     <div class="section-title"><b>🟢 正在报名</b><span>按截止时间排序</span><a class="kit-morelink" href="#/list/timeline?type=报名">全部报名安排 →</a></div>
@@ -721,7 +748,7 @@ function viewTimeline() {
   const showPast = state.showPast;
   const evs = E.events.filter(e => examOk(e.exam) && (showPast || phase(e, t) !== 'past'));
   const months = [...new Set(evs.map(e => e.start.slice(0, 7)))];
-  return `<div class="main-head"><div><h1>🗓 时间线</h1><p>按月份排列所有报名、考试、成绩节点</p></div>
+  return `<div class="main-head"><div><h1>🗓 时间线</h1><p>按月份排列所有报名、考试、成绩节点</p>${compiledTip()}</div>
       <div style="display:flex;gap:8px;align-items:center"><a class="btn" href="#/list/timeline">按类型筛选 →</a><button class="btn" id="togglePast">${showPast ? '隐藏已过去的' : '显示已过去的'}</button></div></div>
     ${followBar()}
     ${months.map(m => `<div class="section-title"><b>${m.slice(0, 4)} 年 ${+m.slice(5)} 月</b><span>${evs.filter(e => e.start.startsWith(m)).length} 项</span></div>
@@ -733,7 +760,7 @@ function viewExams() {
   const t = cstToday();
   const cats = [...new Set(E.exams.map(x => x.category))];
   const list = E.exams.filter(examOk);
-  return `<div class="main-head"><div><h1>📚 考试一览</h1><p>每门考试的报名、考试、成绩时间，以及官网最新公告</p></div></div>
+  return `<div class="main-head"><div><h1>📚 考试一览</h1><p>每门考试的报名、考试、成绩时间，以及官网最新公告</p>${compiledTip()}</div></div>
     ${followBar()}
     ${cats.map(c => {
       const xs = list.filter(x => x.category === c);
@@ -764,7 +791,7 @@ function noticeRow(n) {
 function viewNotices() {
   const ns = D.notices.filter(n => (!n.exams.length || n.exams.some(followed)) && (!state.q || (n.title + n.source).toLowerCase().includes(state.q)));
   const official = ns.filter(n => !n.news), news = ns.filter(n => n.news);
-  return `<div class="main-head"><div><h1>📣 最新公告</h1><p>各考试官网每天抓取；国考、注会、法考官网抓不到，用新闻补充</p></div></div>
+  return `<div class="main-head"><div><h1>📣 最新公告</h1><p>各考试官网每天抓取；人事考试网、会计资格评价网、软考官网打不开时改读北京市人事考试中心、财政部会计司；国考、注会、法考官网抓不到，用新闻补充</p></div></div>
     <div class="section-title"><b>官网公告</b><span>${official.length} 条</span><a class="kit-morelink" href="#/list/notices?kind=official">全部 ${official.length} 条 →</a></div>
     ${official.length ? `<div class="card list">${official.slice(0, 12).map(noticeRow).join('')}</div>` : '<div class="card empty">暂无</div>'}
     <div class="section-title"><b>新闻动态</b><span>近 30 天 ${news.length} 条</span><a class="kit-morelink" href="#/list/notices?kind=news">全部 ${news.length} 条 →</a></div>
@@ -796,11 +823,11 @@ KIT.item('exam', id => {
     tags: [follow.has(x.id) ? ctag('★ 已关注', 'var(--accent)') : '', regNow ? ctag(`正在${regNow.type} · ${relText(regNow)}`, 'var(--reg)') : '', tag(x.category)],
     big: f ? `<b style="color:${TYPE_COLOR[f.type] || 'var(--accent)'}">${relText(f)}</b><span class="muted">${esc(f.session)} ${esc(f.type)} · ${span(f)}${f.status === 'estimate' ? '（预估）' : ''}</span>`
       : '<span class="muted">已公布的安排都已结束，等新一年度公告</span>',
-    body: KIT.sec('要点', KIT.kv([['简称', x.short], ['分类', x.category], ['下一场考试', nextExam ? `${span(nextExam)} · ${relText(nextExam)}` : ''], ['相关公告', ns.length ? ns.length + ' 条' : '']]))
+    body: KIT.sec('要点', KIT.kv([['简称', x.short], ['分类', x.category], ['下一场考试', nextExam ? `${nextExam.when ? nextExam.start.slice(0, 4) + ' 年 ' : ''}${span(nextExam)} · ${relText(nextExam)}` : ''], ['相关公告', ns.length ? ns.length + ' 条' : '']]))
       + KIT.sec('全部时间安排', `<div class="kit-tl">${x.sessions.map(s => `<div class="sl">${esc(s.label)}</div>${s.events.map(e => {
           const p = phase(e, t);
           return `<div class="st ${p}"><span class="type" style="--c:${TYPE_COLOR[e.type] || 'var(--accent)'}">${esc(e.type)}</span>
-            <span class="when">${span(e)} <span class="muted" style="font-weight:400">周${wd(e.start)}</span>${e.status === 'estimate' ? '<span class="est">预估</span>' : '<span class="muted" style="font-weight:400;font-size:11.5px;margin-left:6px">官方</span>'}</span>
+            <span class="when">${span(e)} <span class="muted" style="font-weight:400">${e.when ? e.start.slice(0, 4) + ' 年' : '周' + wd(e.start)}</span>${e.status === 'estimate' ? '<span class="est">预估</span>' : '<span class="muted" style="font-weight:400;font-size:11.5px;margin-left:6px">官方</span>'}</span>
             <span class="rel">${relText(e)}</span>${e.note || e.source ? `<div class="nt">${esc(e.note || '')}${e.source ? ` <a href="${esc(e.source)}" target="_blank" rel="noopener">公告 ↗</a>` : ''}</div>` : ''}</div>`;
         }).join('')}`).join('')}</div>`, '官方 = 有公告；预估 = 按往年推算')
       + KIT.sec('相关公告', ns.length ? `<div class="kit-rows">${ns.slice(0, 8).map(noticeKitRow).join('')}</div>` : KIT.p('官网和新闻里暂时没抓到这门考试的公告。'),
@@ -891,7 +918,7 @@ function downloadICS(only) {
     lines.push('END:VEVENT');
   };
   xs.flatMap(x => x.events).filter(e => (e.end || e.start) >= t).forEach((e, i) => {
-    const base = `${e.exam.short} ${e.session} ${e.type}${e.status === 'estimate' ? '（预估）' : ''}`;
+    const base = `${e.exam.short} ${e.session} ${e.type}${e.when ? `（${e.when}，日期待公布）` : ''}${e.status === 'estimate' ? '（预估）' : ''}`;
     const desc = [e.note, e.exam.site, e.source].filter(Boolean).join('\n');
     add(`${e.exam.id}-${i}`, e.start, e.end, base, desc, e.type === '考试' ? 1 : 0);
     if (['报名', '预报名', '确认'].includes(e.type) && e.end && e.end !== e.start)
@@ -916,9 +943,9 @@ function renderAside() {
   const t = cstToday();
   const exams = E.events.filter(e => e.type === '考试' && phase(e, t) !== 'past' && examOk(e.exam)).slice(0, 6);
   $('#aside').innerHTML = `
-    <div class="card widget"><h3>⏰ 考试倒计时</h3>${exams.map(e => `<div class="w-row" data-kit-item="exam/${esc(e.exam.id)}"><span class="l">${esc(e.exam.short)} · ${md(e.start)}</span><span class="r">${relText(e)}</span></div>`).join('') || '<div class="w-note">暂无</div>'}</div>
-    <div class="card widget"><h3>🛰 公告来源</h3>${Object.entries(D.sources).map(([k, s]) => `<div class="w-row"><span class="l"><i class="st-dot ${s.ok ? '' : s.stale ? 'stale' : 'bad'}"></i>${esc(s.name === '新闻' ? ({ guokao: '国考', cpa: '注会', fakao: '法考', kuaiji: '会计职称', zhiye: '职业资格', ruankao: '软考' }[k] || k) + '（新闻）' : s.name)}</span><span class="r">${s.ok ? s.count + ' 条' : s.stale ? '旧数据' : '失败'}</span></div>`).join('')}</div>
-    <div class="card widget"><h3>ℹ️ 说明</h3><p class="w-note">日程来自各考试官方公告，人工核对后录入；标「预估」的是官方还没公布、按往年惯例推算的。按省报名的考试（教资、会计、软考、职业资格等）各省时间不同，以本省公告为准。官网公告每天北京时间 08:30 更新。</p></div>`;
+    <div class="card widget"><h3>⏰ 考试倒计时</h3>${exams.map(e => `<div class="w-row" data-kit-item="exam/${esc(e.exam.id)}"><span class="l">${esc(e.exam.short)} · ${span(e)}</span><span class="r">${e.when ? '日期待公告' : relText(e)}</span></div>`).join('') || '<div class="w-note">暂无</div>'}</div>
+    <div class="card widget"><h3>🛰 公告来源</h3>${Object.entries(D.sources).map(([k, s]) => `<div class="w-row"><span class="l"><i class="st-dot ${s.ok ? '' : s.stale ? 'stale' : 'bad'}"></i>${esc(s.name === '新闻' ? ({ guokao: '国考', cpa: '注会', fakao: '法考', kuaiji: '会计职称', zhiye: '职业资格', ruankao: '软考' }[k] || k) + '（新闻）' : s.name)}</span><span class="r">${s.ok ? (s.via ? '经' + esc(s.via.replace(/（.*/, '')) : s.count + ' 条') : s.updated ? '数据停在 ' + md(s.updated.slice(0, 10)) : s.stale ? '旧数据' : '失败'}</span></div>`).join('')}</div>
+    <div class="card widget"><h3>ℹ️ 说明</h3><p class="w-note">日程来自各考试官方公告，人工整理于 ${E.compiled || '—'}，不是自动更新；标「预估」的是官方还没公布、按往年惯例推算的。按省报名的考试（教资、会计、软考、职业资格等）各省时间不同，以本省公告为准。官网公告每天北京时间 08:30 更新。</p></div>`;
 }
 function render() {
   if (!E || !D) return;

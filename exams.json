@@ -1,5 +1,5 @@
 {
- "note": "人工维护的考试日程（整理于 2026-10-21）。status=official 的日期来自 source 所列官方公告或权威转载；status=estimate 为按往年惯例推算，仅供参考，请以官方最新公告为准。按省分批组织的考试，报名为全国大致区间，具体以本省公告为准。",
+ "note": "人工维护的考试日程（人工整理于 2026-12-26，不是自动更新）。status=official 的日期来自 source 所列官方公告或权威转载；status=estimate 为按往年惯例推算，仅供参考，请以官方最新公告为准。人社部 2027 年度职业资格考试工作计划尚未发布（2026 年度的是 2 月 3 日发布的），相关考试 2027 年日期均为推算。按省分批组织的考试，报名为全国大致区间，具体以本省公告为准。",
  "exams": [
   {
    "id": "kaoyan",
@@ -45,11 +45,12 @@
       },
       {
        "type": "成绩",
-       "start": "2027-02-24",
+       "start": "2027-01-31",
        "end": "",
-       "status": "estimate",
-       "source": "",
-       "note": "往年初试成绩于 2 月下旬由各省陆续公布，按惯例预估"
+       "status": "official",
+       "source": "https://www.gov.cn/zhengce/zhengceku/202612/content_7088103.htm",
+       "note": "教育部就业工作通知（教就业〔2026〕4号）要求 2027 年 1 月底前发布，比往年提前约一个月；具体日期由各省公布",
+       "when": "1 月底前"
       }
      ]
     }
@@ -104,7 +105,8 @@
        "end": "2027-01-31",
        "status": "official",
        "source": "https://education.news.cn/20261013/ce6bf7dc36474dd68ecd90aa8b722f06/c.html",
-       "note": "公告：2027年1月登录专题网站查询笔试成绩和合格分数线，具体时间另行通知"
+       "note": "公告：2027年1月登录专题网站查询笔试成绩和合格分数线，具体时间另行通知",
+       "when": "1 月内"
       }
      ]
     }
@@ -230,11 +232,11 @@
       },
       {
        "type": "成绩",
-       "start": "2026-11-06",
+       "start": "2026-11-10",
        "end": "",
-       "status": "estimate",
-       "source": "",
-       "note": "2026 年 3 月考试（3月28-30日）成绩于 5月15日开通，约考后 7 周，按此推算"
+       "status": "official",
+       "source": "https://ncre.neea.edu.cn/html1/report/2611/14-1.htm",
+       "note": "成绩、证书查询已开通"
       }
      ]
     },
@@ -243,19 +245,18 @@
      "events": [
       {
        "type": "报名",
-       "start": "2026-12-25",
-       "end": "2027-01-20",
-       "status": "estimate",
-       "source": "",
-       "note": "往年 3 月考试报名于上年 12 月下旬起由各省组织；各省报名时间不同，以本省公告为准"
+       "start": "2026-12-24",
+       "end": "2027-01-13",
+       "status": "official",
+       "source": "https://ncre.neea.edu.cn/html1/report/2612/54-1.htm",
+       "note": "各省时间不同：北京 12月25-29日、云南 12月31日截止，多数省份 1月上中旬截止；黑龙江、上海、西藏在 3月初报名，天津、辽宁、重庆 3月初另有一次"
       },
       {
        "type": "考试",
        "start": "2027-03-27",
        "end": "2027-03-29",
-       "status": "estimate",
-       "source": "",
-       "note": "2026 年 3 月考试为 3月28-30日（周六至周一），按惯例推算"
+       "status": "official",
+       "source": "https://ncre.neea.edu.cn/html1/report/2612/54-1.htm"
       },
       {
        "type": "成绩",
@@ -319,9 +320,9 @@
        "type": "报名",
        "start": "2026-11-06",
        "end": "2026-11-10",
-       "status": "estimate",
-       "source": "",
-       "note": "上半年面试报名与笔试成绩发布同日开始（4月17日），按此推算；各省报名时间不同，以本省公告为准"
+       "status": "official",
+       "source": "https://ntce.neea.edu.cn/html1/report/2610/14-1.htm",
+       "note": "11月6日开始报名，各省截止时间不同"
       },
       {
        "type": "考试",
@@ -347,26 +348,33 @@
       {
        "type": "报名",
        "start": "2027-01-08",
-       "end": "2027-01-15",
-       "status": "estimate",
-       "source": "",
-       "note": "2026 年上半年笔试报名 1月9日开始；各省报名时间不同，以本省公告为准"
+       "end": "2027-01-18",
+       "status": "official",
+       "source": "https://www.sceea.cn/Html/202612/Newsdetail_5091.html",
+       "note": "各省时间不同，以本省公告为准：江西 1月8-11日，四川 1月15-18日"
+      },
+      {
+       "type": "准考证",
+       "start": "2027-03-01",
+       "end": "2027-03-06",
+       "status": "official",
+       "source": "https://www.sceea.cn/Html/202612/Newsdetail_5091.html"
       },
       {
        "type": "考试",
        "start": "2027-03-06",
        "end": "",
-       "status": "estimate",
-       "source": "",
-       "note": "2026 年上半年笔试为 3月7日（3月第一个周六），按此推算"
+       "status": "official",
+       "source": "https://www.sceea.cn/Html/202612/Newsdetail_5091.html",
+       "note": "各省统一笔试日期（四川、江西公告）"
       },
       {
        "type": "成绩",
        "start": "2027-04-16",
        "end": "",
-       "status": "estimate",
-       "source": "",
-       "note": "2026 年上半年笔试成绩于 4月17日发布，按惯例预估"
+       "status": "official",
+       "source": "https://www.sceea.cn/Html/202612/Newsdetail_5091.html",
+       "note": "四川公告：预计 4月16日开放查询，以教资官网发布为准"
       }
      ]
     },
@@ -429,11 +437,11 @@
       },
       {
        "type": "成绩",
-       "start": "2026-10-31",
+       "start": "2026-10-30",
        "end": "",
        "status": "official",
-       "source": "https://news.qq.com/rain/a/20260819A0CSIC00",
-       "note": "甘肃考区通知：中级资格成绩 2026年10月31日前公布；全国统一时间以财政部公告为准"
+       "source": "https://www.sohu.com/a/1093485523_121106994",
+       "note": "成绩已于 10月30日公布（年度考务日程通知）"
       }
      ]
     },
@@ -443,26 +451,33 @@
       {
        "type": "报名",
        "start": "2027-01-05",
-       "end": "2027-01-25",
-       "status": "estimate",
-       "source": "",
-       "note": "2027 年度考务日程尚未发布；往年初级、高级报名在 1 月进行；各省报名时间不同，以本省公告为准"
+       "end": "2027-01-27",
+       "status": "official",
+       "source": "http://kjs.mof.gov.cn/gongzuotongzhi/202612/t20261214_4006444.htm",
+       "note": "各省自定开始时间，全国统一 1月27日12:00 截止报名、18:00 截止缴费；1月26日12:00 前要完成信息采集"
+      },
+      {
+       "type": "准考证",
+       "start": "2027-05-08",
+       "end": "2027-05-14",
+       "status": "official",
+       "source": "http://kjs.mof.gov.cn/gongzuotongzhi/202612/t20261214_4006444.htm"
       },
       {
        "type": "考试",
        "start": "2027-05-15",
        "end": "2027-05-17",
-       "status": "estimate",
-       "source": "",
-       "note": "2026 年初级为 5月16-18日、高级为 5月16日，按惯例推算（高级仅首日）"
+       "status": "official",
+       "source": "http://kjs.mof.gov.cn/gongzuotongzhi/202612/t20261214_4006444.htm",
+       "note": "初级 5月15-17日；高级 5月15日"
       },
       {
        "type": "成绩",
        "start": "2027-06-25",
        "end": "",
-       "status": "estimate",
-       "source": "",
-       "note": "2026 年初级成绩 6月26日公布，按惯例预估"
+       "status": "official",
+       "source": "http://kjs.mof.gov.cn/gongzuotongzhi/202612/t20261214_4006444.htm",
+       "note": "初级 6月25日公布；高级 7月2日公布"
       }
      ]
     },
@@ -471,27 +486,32 @@
      "events": [
       {
        "type": "报名",
-       "start": "2027-06-10",
+       "start": "2027-06-11",
        "end": "2027-07-02",
-       "status": "estimate",
-       "source": "",
-       "note": "往年中级报名 6 月中旬至 7 月初（2026 年报名 7月2日截止）；各省报名时间不同，以本省公告为准"
+       "status": "official",
+       "source": "http://kjs.mof.gov.cn/gongzuotongzhi/202612/t20261214_4006444.htm",
+       "note": "各省自定开始时间，全国统一 7月2日12:00 截止报名、18:00 截止缴费"
+      },
+      {
+       "type": "准考证",
+       "start": "2027-08-28",
+       "end": "2027-09-03",
+       "status": "official",
+       "source": "http://kjs.mof.gov.cn/gongzuotongzhi/202612/t20261214_4006444.htm"
       },
       {
        "type": "考试",
        "start": "2027-09-04",
        "end": "2027-09-05",
-       "status": "estimate",
-       "source": "",
-       "note": "2026 年中级为 9月5-6日（9 月第一个周末），按惯例推算"
+       "status": "official",
+       "source": "http://kjs.mof.gov.cn/gongzuotongzhi/202612/t20261214_4006444.htm"
       },
       {
        "type": "成绩",
        "start": "2027-10-29",
        "end": "",
-       "status": "estimate",
-       "source": "",
-       "note": "2026 年中级成绩在 10月31日前公布，按惯例预估"
+       "status": "official",
+       "source": "http://kjs.mof.gov.cn/gongzuotongzhi/202612/t20261214_4006444.htm"
       }
      ]
     }
@@ -534,11 +554,11 @@
       },
       {
        "type": "成绩",
-       "start": "2026-11-21",
-       "end": "2026-11-30",
+       "start": "2026-11-20",
+       "end": "",
        "status": "official",
-       "source": "https://www.cicpa.org.cn/xxfb/tzgg/202603/W020260311354851382981.pdf",
-       "note": "报名简章：预计 2026 年 11 月下旬可登录网报系统查询，具体时间以中注协通知为准"
+       "source": "https://www.shcpa.org.cn/info/?pid=7537",
+       "note": "中注协 11月20日发布成绩"
       }
      ]
     },
@@ -547,19 +567,35 @@
      "events": [
       {
        "type": "报名",
-       "start": "2027-04-06",
-       "end": "2027-04-30",
-       "status": "estimate",
-       "source": "",
-       "note": "2027 年报名简章尚未发布（往年 3 月发布）；2026 年报名为 4月7-30日，按惯例推算"
+       "start": "2027-05-10",
+       "end": "2027-05-31",
+       "status": "official",
+       "source": "https://news.qq.com/rain/a/20261203A0A7QK00",
+       "note": "5月10日8:00至5月31日20:00；比往年（4 月）晚一个月"
+      },
+      {
+       "type": "报名",
+       "start": "2027-06-07",
+       "end": "2027-06-11",
+       "status": "official",
+       "source": "https://news.qq.com/rain/a/20261203A0A7QK00",
+       "note": "补报名：6月7日8:00至6月11日20:00"
+      },
+      {
+       "type": "确认",
+       "start": "2027-06-15",
+       "end": "2027-06-30",
+       "status": "official",
+       "source": "https://news.qq.com/rain/a/20261203A0A7QK00",
+       "note": "交费，每天 8:00-20:00"
       },
       {
        "type": "考试",
        "start": "2027-08-28",
        "end": "2027-08-29",
-       "status": "estimate",
-       "source": "",
-       "note": "2026 年考试为 8月29-30日（8 月最后一个周末），按惯例推算"
+       "status": "official",
+       "source": "https://news.qq.com/rain/a/20261203A0A7QK00",
+       "note": "专业阶段 8月28-29日，综合阶段 8月29日；欧洲考区 9月4-5日"
       },
       {
        "type": "成绩",
@@ -642,11 +678,11 @@
       },
       {
        "type": "成绩",
-       "start": "2026-11-25",
+       "start": "2026-11-27",
        "end": "",
-       "status": "estimate",
-       "source": "",
-       "note": "主观题成绩往年于 11 月下旬公布，按惯例预估"
+       "status": "official",
+       "source": "https://www.eol.cn/kaoshi/gwy/flzyzg/202611/t20261126_2799429.shtml",
+       "note": "主观题成绩 11月27日0时起公布（司法部公告第 12 号）"
       }
      ]
     },
@@ -718,11 +754,11 @@
       },
       {
        "type": "成绩",
-       "start": "2026-12-09",
+       "start": "2026-11-26",
        "end": "",
        "status": "official",
-       "source": "https://www.ruankao.org.cn/article/content/2609211354254868000700041.html",
-       "note": "考试结束之日起 45 日内开放成绩查询（最晚约 12月9日）"
+       "source": "https://www.ruankao.org.cn/article/content/2611260914032870200780008.html",
+       "note": "成绩已公布"
       }
      ]
     },
@@ -785,11 +821,41 @@
       },
       {
        "type": "成绩",
-       "start": "2026-12-11",
-       "end": "2026-12-20",
+       "start": "2026-12-09",
+       "end": "",
        "status": "official",
-       "source": "http://www.cpta.com.cn/examNotice/2138.html",
-       "note": "预计 12 月中旬公布"
+       "source": "http://www.cpta.com.cn/performance/2276.html",
+       "note": "成绩已公布"
+      }
+     ]
+    },
+    {
+     "label": "2027 年度",
+     "events": [
+      {
+       "type": "报名",
+       "start": "2027-06-16",
+       "end": "2027-07-11",
+       "status": "estimate",
+       "source": "",
+       "note": "人社部 2027 年度考试计划尚未发布（2026 年度的是 2 月 3 日发布的），按 2026 年报名 6月17日-7月12日推算；各省报名时间不同，以本省公告为准"
+      },
+      {
+       "type": "考试",
+       "start": "2027-09-11",
+       "end": "2027-09-12",
+       "status": "estimate",
+       "source": "",
+       "note": "2026 年为 9月12-13日，按同一周末推算"
+      },
+      {
+       "type": "成绩",
+       "start": "2027-12-01",
+       "end": "2027-12-20",
+       "status": "estimate",
+       "source": "",
+       "when": "12 月上中旬",
+       "note": "2026 年成绩 12月9日公布，按惯例预估"
       }
      ]
     }
@@ -823,11 +889,41 @@
       },
       {
        "type": "成绩",
-       "start": "2026-12-11",
-       "end": "2026-12-20",
+       "start": "2026-12-16",
+       "end": "",
        "status": "official",
-       "source": "http://www.cpta.com.cn/examNotice/2138.html",
-       "note": "预计 12 月中旬公布"
+       "source": "http://www.cpta.com.cn/performance/2280.html",
+       "note": "成绩已公布"
+      }
+     ]
+    },
+    {
+     "label": "2027 年度",
+     "events": [
+      {
+       "type": "报名",
+       "start": "2027-07-23",
+       "end": "2027-08-17",
+       "status": "estimate",
+       "source": "",
+       "note": "人社部 2027 年度考试计划尚未发布（2026 年度的是 2 月 3 日发布的），按 2026 年报名 7月24日-8月18日推算；各省报名时间不同，以本省公告为准"
+      },
+      {
+       "type": "考试",
+       "start": "2027-10-16",
+       "end": "2027-10-17",
+       "status": "estimate",
+       "source": "",
+       "note": "2026 年为 10月17-18日，按同一周末推算"
+      },
+      {
+       "type": "成绩",
+       "start": "2027-12-11",
+       "end": "2027-12-20",
+       "status": "estimate",
+       "source": "",
+       "when": "12 月中旬",
+       "note": "2026 年成绩 12月16日公布，按惯例预估"
       }
      ]
     }
@@ -862,10 +958,40 @@
       {
        "type": "成绩",
        "start": "2026-12-11",
-       "end": "2026-12-20",
+       "end": "",
        "status": "official",
-       "source": "http://www.cpta.com.cn/examNotice/2138.html",
-       "note": "预计 12 月中旬公布"
+       "source": "http://www.cpta.com.cn/performance/2278.html",
+       "note": "成绩已公布"
+      }
+     ]
+    },
+    {
+     "label": "2027 年度",
+     "events": [
+      {
+       "type": "报名",
+       "start": "2027-08-03",
+       "end": "2027-08-24",
+       "status": "estimate",
+       "source": "",
+       "note": "人社部 2027 年度考试计划尚未发布（2026 年度的是 2 月 3 日发布的），按 2026 年报名 8月4-25日推算；各省报名时间不同，以本省公告为准"
+      },
+      {
+       "type": "考试",
+       "start": "2027-10-30",
+       "end": "2027-10-31",
+       "status": "estimate",
+       "source": "",
+       "note": "2026 年为 10月31日-11月1日，按同一周末推算"
+      },
+      {
+       "type": "成绩",
+       "start": "2027-12-11",
+       "end": "2027-12-20",
+       "status": "estimate",
+       "source": "",
+       "when": "12 月中旬",
+       "note": "2026 年成绩 12月11日公布，按惯例预估"
       }
      ]
     }
@@ -899,11 +1025,41 @@
       },
       {
        "type": "成绩",
-       "start": "2026-12-21",
-       "end": "2026-12-31",
+       "start": "2026-12-25",
+       "end": "",
        "status": "official",
-       "source": "http://www.cpta.com.cn/examNotice/2138.html",
-       "note": "预计 12 月下旬公布"
+       "source": "http://www.cpta.com.cn/performance/2285.html",
+       "note": "成绩已公布"
+      }
+     ]
+    },
+    {
+     "label": "2027 年度",
+     "events": [
+      {
+       "type": "报名",
+       "start": "2027-08-03",
+       "end": "2027-08-24",
+       "status": "estimate",
+       "source": "",
+       "note": "人社部 2027 年度考试计划尚未发布（2026 年度的是 2 月 3 日发布的），按 2026 年报名 8月4-25日推算；各省报名时间不同，以本省公告为准"
+      },
+      {
+       "type": "考试",
+       "start": "2027-10-23",
+       "end": "2027-10-24",
+       "status": "estimate",
+       "source": "",
+       "note": "2026 年为 10月24-25日，按同一周末推算"
+      },
+      {
+       "type": "成绩",
+       "start": "2027-12-21",
+       "end": "2027-12-31",
+       "status": "estimate",
+       "source": "",
+       "when": "12 月下旬",
+       "note": "2026 年成绩 12月25日公布，按惯例预估"
       }
      ]
     }
@@ -938,11 +1094,41 @@
       },
       {
        "type": "成绩",
-       "start": "2026-12-01",
-       "end": "2026-12-10",
+       "start": "2026-12-08",
+       "end": "",
        "status": "official",
-       "source": "http://www.cpta.com.cn/examNotice/2138.html",
-       "note": "预计 12 月上旬公布"
+       "source": "http://www.cpta.com.cn/performance/2275.html",
+       "note": "成绩已公布"
+      }
+     ]
+    },
+    {
+     "label": "2027 年度",
+     "events": [
+      {
+       "type": "报名",
+       "start": "2027-07-21",
+       "end": "2027-08-11",
+       "status": "estimate",
+       "source": "",
+       "note": "人社部 2027 年度考试计划尚未发布（2026 年度的是 2 月 3 日发布的），按 2026 年报名 7月22日-8月12日推算；各省报名时间不同，以本省公告为准"
+      },
+      {
+       "type": "考试",
+       "start": "2027-11-06",
+       "end": "2027-11-07",
+       "status": "estimate",
+       "source": "",
+       "note": "2026 年为 11月7-8日，按同一周末推算"
+      },
+      {
+       "type": "成绩",
+       "start": "2027-12-01",
+       "end": "2027-12-10",
+       "status": "estimate",
+       "source": "",
+       "when": "12 月上旬",
+       "note": "2026 年成绩 12月8日公布，按惯例预估"
       }
      ]
     }
@@ -980,7 +1166,8 @@
        "end": "2027-01-31",
        "status": "official",
        "source": "http://www.cpta.com.cn/examNotice/2138.html",
-       "note": "预计 2027 年 1 月下旬公布"
+       "note": "预计 2027 年 1 月下旬公布",
+       "when": "1 月下旬"
       }
      ]
     }
@@ -1019,7 +1206,8 @@
        "end": "2027-01-10",
        "status": "official",
        "source": "http://www.cpta.com.cn/examNotice/2138.html",
-       "note": "预计 2027 年 1 月上旬公布"
+       "note": "预计 2027 年 1 月上旬公布",
+       "when": "1 月上旬"
       }
      ]
     }
@@ -1058,7 +1246,8 @@
        "end": "2027-07-31",
        "status": "estimate",
        "source": "",
-       "note": "2026 年预计 7 月下旬公布，按惯例预估"
+       "note": "2026 年预计 7 月下旬公布，按惯例预估",
+       "when": "7 月下旬"
       }
      ]
     }
@@ -1097,7 +1286,8 @@
        "end": "2027-07-31",
        "status": "estimate",
        "source": "",
-       "note": "2026 年预计 7 月下旬公布，按惯例预估"
+       "note": "2026 年预计 7 月下旬公布，按惯例预估",
+       "when": "7 月下旬"
       }
      ]
     }
@@ -1138,9 +1328,32 @@
        "note": "另有面向行业机构人员的月度预约测试（如 10月22日），未逐场收录"
       }
      ]
+    },
+    {
+     "label": "2027 年度 统一测试",
+     "events": [
+      {
+       "type": "考试",
+       "start": "2027-05-01",
+       "end": "2027-05-31",
+       "status": "official",
+       "source": "https://www.sac.net.cn/pxzx/xhksdt/202612/t20261204_82949.html",
+       "when": "5 月内",
+       "note": "中证协 2027 年度计划：统一测试 5 月、9 月各一次，面向社会报考；具体日期和报名时间以当期公告为准。另有面向行业机构人员的专场测试（3 月、11 月）"
+      },
+      {
+       "type": "考试",
+       "start": "2027-09-01",
+       "end": "2027-09-30",
+       "status": "official",
+       "source": "https://www.sac.net.cn/pxzx/xhksdt/202612/t20261204_82949.html",
+       "when": "9 月内",
+       "note": "具体日期和报名时间以当期公告为准"
+      }
+     ]
     }
    ],
-   "keywords": "证券从业|证券业从业"
+   "keywords": "证券从业|证券业从业|证券行业专业人员水平评价"
   },
   {
    "id": "jijin",
@@ -1154,24 +1367,67 @@
      "events": [
       {
        "type": "报名",
-       "start": "2026-11-02",
+       "start": "2026-11-03",
        "end": "2026-11-06",
-       "status": "estimate",
-       "source": "",
-       "note": "未查到基金业协会本次报名公告；往年报名约在考前 3 周，按此推算"
+       "status": "official",
+       "source": "https://www.amac.org.cn/xwfb/tzgg/202611/t20261103_28194.html"
+      },
+      {
+       "type": "准考证",
+       "start": "2026-11-25",
+       "end": "2026-11-28",
+       "status": "official",
+       "source": "https://www.amac.org.cn/xwfb/tzgg/202611/t20261103_28194.html"
       },
       {
        "type": "考试",
        "start": "2026-11-28",
        "end": "",
        "status": "official",
-       "source": "http://www.cpta.com.cn/notice/2128.html",
-       "note": "人社部 2026 年度职业资格考试工作计划附件列明（基金从业 5月23日、11月28日）"
+       "source": "https://www.amac.org.cn/xwfb/tzgg/202611/t20261103_28194.html"
+      }
+     ]
+    },
+    {
+     "label": "2027 年度 全国统一考试",
+     "events": [
+      {
+       "type": "报名",
+       "start": "2027-04-27",
+       "end": "2027-04-30",
+       "status": "estimate",
+       "source": "",
+       "note": "报名时间以当期公告为准；2026 年 11 月那次在考前 25 天开始、只报 4 天，按此推算"
+      },
+      {
+       "type": "考试",
+       "start": "2027-05-22",
+       "end": "",
+       "status": "official",
+       "source": "https://www.amac.org.cn/xwfb/xhyw/202612/t20261225_28327.html",
+       "note": "协会 2027 年度考试计划；另有面向行业机构的专场：1月20日、3月24日、7月21日、9月22日"
+      },
+      {
+       "type": "报名",
+       "start": "2027-11-02",
+       "end": "2027-11-05",
+       "status": "estimate",
+       "source": "",
+       "note": "按 2026 年 11 月那次推算，以当期公告为准"
+      },
+      {
+       "type": "考试",
+       "start": "2027-11-27",
+       "end": "",
+       "status": "official",
+       "source": "https://www.amac.org.cn/xwfb/xhyw/202612/t20261225_28327.html",
+       "note": "协会 2027 年度考试计划"
       }
      ]
     }
    ],
-   "keywords": "基金从业"
+   "keywords": "基金从业|基金业协会.*考试计划"
   }
- ]
+ ],
+ "compiled": "2026-12-26"
 }

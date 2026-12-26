@@ -20,24 +20,33 @@ UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit
                     "(KHTML, like Gecko) Chrome/126.0 Safari/537.36",
       "Accept-Language": "zh-CN,zh;q=0.9"}
 
+# 北京市人事考试中心的公告栏目：全国统考的报考通知、年度考试计划，Actions 的海外 IP 能正常打开
+BJPTA = ["https://rsj.beijing.gov.cn/ywsite/bjpta/zcwj/", "https://rsj.beijing.gov.cn/ywsite/bjpta/kszl/ksjh/"]
+
 # 官网公告列表：标题要命中 include，且不能命中 exclude
+# backup：官网打不开时（人事考试网、会计资格评价网、软考官网拦海外 IP）改读的另一个官方网站
 SITES = [
     {"key": "yz",    "name": "研招网",           "url": "https://yz.chsi.com.cn/",     "include": r"研考|硕士研究生.*(?:考试|招生工作)|研究生(?:招生)?考试", "exclude": r"复试|调剂|院校|大学|学院|学位|培养|导师|博士|推免|推荐免试|拟录取|名单|章程|拟招生"},
     {"key": "cet",   "name": "四六级官网",        "url": "https://cet.neea.edu.cn/",    "include": r"四、六级|四六级|CET", "exclude": r""},
     {"key": "ntce",  "name": "教资官网",          "url": "https://ntce.neea.edu.cn/",   "include": r"教师资格", "exclude": r""},
     {"key": "ncre",  "name": "计算机等级考试官网", "url": "https://ncre.neea.edu.cn/",   "include": r"计算机等级|NCRE", "exclude": r""},
-    {"key": "cpta",  "name": "中国人事考试网",     "url": "http://www.cpta.com.cn/",     "include": r"资格考试|职业资格|成绩|报名|考试", "exclude": r"招聘|声明|遴选|选调|事业单位"},
-    {"key": "kzp",   "name": "会计资格评价网",     "url": "http://kzp.mof.gov.cn/",      "include": r"会计.*资格|会计.*考试", "exclude": r"准则"},
-    {"key": "rk",    "name": "软考官网",          "url": "https://www.ruankao.org.cn/", "include": r"软件资格|软考|计算机技术与软件|计算机化考试", "exclude": r"会议|座谈|调研|召开"},
+    {"key": "cpta",  "name": "中国人事考试网",     "url": "http://www.cpta.com.cn/",     "include": r"资格考试|职业资格|成绩|报名|考试", "exclude": r"招聘|声明|遴选|选调|事业单位|考试$",
+     "backup": {"name": "北京市人事考试中心", "urls": BJPTA, "include": r"职业资格|资格考试|人事考试工作计划", "exclude": r"软件|违纪"}},
+    {"key": "kzp",   "name": "会计资格评价网",     "url": "http://kzp.mof.gov.cn/",      "include": r"会计.*资格|会计.*考试", "exclude": r"准则",
+     "backup": {"name": "财政部会计司", "urls": ["http://kjs.mof.gov.cn/gongzuotongzhi/"], "include": r"会计.*考试", "exclude": r"注册会计师"}},
+    {"key": "rk",    "name": "软考官网",          "url": "https://www.ruankao.org.cn/", "include": r"软件资格|软考|计算机技术与软件|计算机化考试", "exclude": r"会议|座谈|调研|召开",
+     "backup": {"name": "北京市人事考试中心（软考）", "urls": BJPTA, "include": r"计算机技术与软件", "exclude": r""}},
+    {"key": "sac",   "name": "中国证券业协会",     "url": "https://www.sac.net.cn/ksdt/", "include": r"水平评价.*(?:公告|计划)", "exclude": r"香港|CIIA|征求意见"},
+    {"key": "amac",  "name": "中国基金业协会",     "url": "https://www.amac.org.cn/xwfb/tzgg/", "include": r"基金从业资格考试|考试计划", "exclude": r"细则"},
 ]
 # 官网抓不到的考试：Google / Bing 新闻
-# （人事考试网、会计资格评价网、软考官网对 GitHub Actions 的海外 IP 返回 405 / 超时，也用新闻兜底）
+# （人事考试网、会计资格评价网、软考官网对 GitHub Actions 的海外 IP 返回 405 / 403 / 超时，除了 backup 也用新闻兜底）
 NEWS = {
     "guokao": ["国考 报名", "国家公务员考试 公告"],
     "cpa":    ["注册会计师 全国统一考试", "注会 考试 成绩", "CPA 考试 报名"],
     "fakao":  ["法律职业资格考试 报名", "法考 成绩公布"],
     "kuaiji": ["会计职称 考试 成绩", "会计专业技术资格考试 报名"],
-    "zhiye":  ["职业资格考试 成绩公布", "一级建造师 考试", "执业药师 考试", "经济师 考试"],
+    "zhiye":  ["职业资格考试 成绩公布", "一级建造师 考试", "执业药师 考试", "经济师 考试", "安全工程师 成绩公布", "专业技术人员职业资格考试工作计划"],
     "ruankao": ["软考 成绩", "软考 报名", "计算机软件资格考试"],
 }
 NEWS_MUST = {"guokao": r"国考|国家公务员|中央机关", "cpa": r"注册会计师|CPA|注会", "fakao": r"法律职业资格|法考",
@@ -63,7 +72,7 @@ def clean(text):
 def run(label, fn):
     try:
         res = fn()
-        print(f"  ✓ {label:<14} {len(res):>4}")
+        print(f"  ✓ {label:<14} {len(res[0]) if isinstance(res, tuple) else len(res):>4}")
         return res, ""
     except Exception as e:
         err = f"{type(e).__name__}: {e}"[:200]
@@ -73,6 +82,7 @@ def run(label, fn):
 def find_date(*texts):
     """在链接后面的文字或 URL 里找发布日期：2026-09-27 / 2026.09.27 / 2026年9月27日 / URL 里的 20260927。"""
     for t in texts:
+        t = re.sub(r"(?<![\d-])(2\d-\d\d-\d\d)(?![\d-])", r"20\1", t)      # 会计资格评价网写成 26-12-14
         m = re.search(r"(20\d\d)[-./年](\d{1,2})[-./月](\d{1,2})", t) or re.search(r"(?<!\d)(20[2-3]\d)(\d\d)(\d\d)(?!\d)", t)
         if m:
             try:
@@ -83,10 +93,32 @@ def find_date(*texts):
                 pass
     return ""
 
+def url_date(url):
+    """软考官网的文章编号以发布时间开头（/content/2611260914… = 2026-11-26 09:14），比列表里相邻的日期可靠。"""
+    m = re.search(r"/content/(2\d)(\d\d)(\d\d)\d{15,}\.html", url)
+    return find_date(f"20{m[1]}-{m[2]}-{m[3]}") if m else ""
+
 # ── 官网公告 ──────────────────────────────────────────────────────────────────
 
 def site_notices(site):
-    s = fetch(site["url"])
+    """返回 (公告列表, 改读的备用官网名)；官网打得开时后者为空。"""
+    try:
+        return page_notices(site, site["url"]), ""
+    except Exception as e:
+        b = site.get("backup")
+        if not b:
+            raise
+        print(f"    {site['name']}打不开（{type(e).__name__}: {e}），改读{b['name']}")
+        out, seen = [], set()
+        for url in b["urls"]:
+            for n in page_notices({**b, "key": site["key"]}, url, allow_empty=True):
+                if n["title"] not in seen:
+                    seen.add(n["title"])
+                    out.append(n)
+        return out, b["name"]
+
+def page_notices(site, page, allow_empty=False):
+    s = fetch(page)
     links = list(re.finditer(r"<a\b[^>]*?href\s*=\s*['\"]([^'\"]+)['\"][^>]*>(.*?)</a>", s, re.S | re.I))
     out, seen = [], set()
     for i, m in enumerate(links):
@@ -95,17 +127,20 @@ def site_notices(site):
         if attr and len(clean(attr[1])) > len(title):
             title = clean(attr[1])
         title = re.sub(r'^.*?["\']>\s*', "", title)         # 个别站点 title 属性里断行，带出了 HTML 碎片
+        title = re.sub(r"\s*(?:【京人考发.*?】|20\d\d-\d\d-\d\d|(?<!\d)\d\d-\d\d)\s*$", "", title)     # 标题尾巴上的文号、日期
         if len(title) < 10 or not re.search(site["include"], title):
             continue
         if site["exclude"] and re.search(site["exclude"], title):
             continue
-        url = urllib.parse.urljoin(site["url"], m[1])
-        if url in seen or url.startswith("javascript"):
+        url = urllib.parse.urljoin(page, m[1])
+        if url in seen or title in seen or url.startswith("javascript"):     # 同一条在首页几个栏目里各挂一次
             continue
-        seen.add(url)
+        seen |= {url, title}
         nxt = links[i + 1].start() if i + 1 < len(links) else m.end() + 300
         out.append({"site": site["key"], "source": site["name"], "title": title, "url": url,
-                    "date": find_date(s[m.end():nxt][:300], m[1])})
+                    "date": url_date(m[1]) or find_date(s[m.end():nxt][:300], m[1])})
+    if not out and allow_empty and len(links) > 20:      # 备用官网打得开、只是眼下没有这类公告：不算失败
+        return []
     if not out:
         raise ValueError("no notices matched")
     return out
@@ -198,13 +233,20 @@ def main():
     for k, (data, err) in res.items():
         prev_k = [n for n in old.values() if n["site"] == k]
         stale = data is None
-        items = prev_k if stale else data
-        sources[k] = {"ok": not stale, "stale": stale and bool(prev_k), "error": err, "count": len(items),
+        data, via = data if isinstance(data, tuple) else (data, "")
+        # 改读备用官网时，官网以前抓到的、有日期的公告继续留着，到期（KEEP_DAYS）自然退场
+        have = {n["title"] for n in data or []}
+        items = prev_k if stale else data + [n for n in prev_k if via and n["date"] and n["title"] not in have]
+        sources[k] = {"ok": not stale, "stale": stale and bool(prev_k), "error": err, "count": len(items), "via": via,
+                      # 最后一次抓成功的时间，页面据此写「数据停在某日」
+                      "updated": (((prev.get("sources") or {}).get(k) or {}).get("updated") or "") if stale else NOW.isoformat(timespec="seconds"),
                       "name": next((s["name"] for s in SITES if s["key"] == k), "新闻")}
         for n in items:
             o = old.get(n["url"])
             # 首次出现的日期：第一次运行时不算「新」，之后新出现的记今天
-            n["first_seen"] = o["first_seen"] if o else ("" if first_run else TODAY.isoformat())
+            # （新加来源时一次带进来的旧公告也不算新，记它自己的发布日期）
+            late = n["date"] and n["date"] < (TODAY - timedelta(days=7)).isoformat()
+            n["first_seen"] = o["first_seen"] if o else "" if first_run else n["date"] if late else TODAY.isoformat()
             notices.append(n)
 
     cut = (TODAY - timedelta(days=KEEP_DAYS)).isoformat()
