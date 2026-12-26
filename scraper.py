@@ -2,7 +2,7 @@
 # Created by 青云 on 2026/10/21.
 """考试报名日历 scraper — 抓各考试官网的最新公告（官网抓不到的用新闻补充），输出 data.json。
 考试日程本身在人工维护的 exams.json 里，页面同时读取两个文件。仅依赖 Python 标准库。"""
-import html, json, re, urllib.parse, urllib.request
+import html, json, re, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, date, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -58,7 +58,14 @@ NEWS_SKIP = {"zhiye": re.compile(r"法律职业资格|法考")}     # 法考单�
 # ── 工具 ──────────────────────────────────────────────────────────────────────
 
 def fetch(url, timeout=20):
-    b = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
+    for i in range(3):
+        try:
+            b = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
+            break
+        except ConnectionError:      # 偶发断连（中证协）隔几秒再试；403 / 405 / 超时不重试，直接换备用官网
+            if i == 2:
+                raise
+            time.sleep(5)
     for enc in ("utf-8", "gb18030"):
         try:
             return b.decode(enc)
